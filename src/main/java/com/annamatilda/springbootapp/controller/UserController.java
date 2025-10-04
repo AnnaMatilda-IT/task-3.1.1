@@ -37,12 +37,8 @@ public class UserController {
     @GetMapping("/editUser")
     public String showEditUserForm(@RequestParam Long id, Model model) {
         User user = userService.getUserById(id);
-        if (user != null) {
-            model.addAttribute("user", user);
-            return "edit-user";
-        } else {
-            return "redirect:/users?error=user_not_found";
-        }
+        model.addAttribute("user", user);
+        return "edit-user";
     }
 
     @PostMapping("/editUser")

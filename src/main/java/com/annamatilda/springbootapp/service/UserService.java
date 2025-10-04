@@ -23,16 +23,20 @@ public class UserService {
     }
 
     public User getUserById(Long id) {
-        return userRepository.findById(id).orElse(null);
+        return userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
     }
 
     public void saveUser(User user) {
         userRepository.save(user);
     }
 
-    public void updateUser(User user) {
-        getUserById(user.getId());
-        userRepository.save(user);
+    public User updateUser(User user) {
+        User existingUser = getUserById(user.getId());
+        existingUser.setFirstName(user.getFirstName());
+        existingUser.setLastName(user.getLastName());
+        existingUser.setAge(user.getAge());
+        return userRepository.save(existingUser);
     }
 
     public void deleteUser(Long id) {
